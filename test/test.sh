@@ -33,6 +33,8 @@ create_router_and_connect_to_ns() {
     ip netns exec "${router_ns}" ip link set v-int up
 
     # setup NAT on the router
+    ip netns exec "${router_ns}" iptables -t nat -A POSTROUTING -o v-int -p tcp -j MASQUERADE --to-ports 8747
+    ip netns exec "${router_ns}" iptables -t nat -A POSTROUTING -o v-int -p udp -j MASQUERADE --to-ports 8747
     ip netns exec "${router_ns}" iptables -t nat -A POSTROUTING -o v-int -j MASQUERADE
 }
 
